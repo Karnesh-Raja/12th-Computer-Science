@@ -99,7 +99,7 @@ TO ADD QUESTIONS: append an object to the QUESTIONS array below: {id, title, col
 
 <!-- ============ APP (gated) ============ -->
 <div id="app" class="hide">
- <div class="nav"><div class="in"><b>💻 Dr. Vimala Convent • 12th Computer Science</b><span id="who"></span><button class="btn y" id="out" type="button">Log Out</button></div></div>
+ <div class="nav"><div class="in"><b>💻 Dr. Vimala Convent • 12th Computer Science</b><span id="who"></span><button class="btn w hide" id="sw" type="button"></button><button class="btn y" id="out" type="button">Log Out</button></div></div>
  <div class="wrap">
   <div id="list">
    <div class="hcard">
@@ -181,8 +181,13 @@ $('#af').addEventListener('submit',async ev=>{ev.preventDefault();
 const isAdmin=()=>SS.getItem('sess')==='__admin__';
 function user(){const e=SS.getItem('sess');return e&&jget('accts',[]).find(a=>a.email===e)}
 function enter(){const u=user(),ad=isAdmin();$('#auth').classList.toggle('hide',!!(u||ad));$('#app').classList.toggle('hide',!(u||ad));
- if(ad){$('#who').textContent='🛡️ Admin';$('#list').classList.add('hide');$('#pq').classList.add('hide');adminView()}
+ $('#sw').classList.toggle('hide',!ad);
+ if(ad){$('#who').textContent='🛡️ Admin';adminMode(true)}
  else{$('#adm').classList.add('hide');if(u){$('#who').textContent='👋 '+u.name;home()}}}
+/* Admin can switch between the dashboard and the full student syllabus/practice view (admin activity is not tracked). */
+function adminMode(dash){$('#list').classList.add('hide');$('#pq').classList.add('hide');$('#adm').classList.add('hide');
+ if(dash){adminView();$('#sw').textContent='📚 View as student'}else{home();$('#sw').textContent='📊 Back to dashboard'}
+ $('#sw').onclick=()=>adminMode(!dash)}
 $('#out').onclick=()=>{SS.removeItem('sess');$('#af').reset();say('',1);$('#am').className='msg';location.hash='';enter()};
 
 /* ---------- activity tracking (time on page, attempts) ---------- */
@@ -258,15 +263,15 @@ function openQ(i){const q=QUESTIONS[i];let hi=0;
  ed.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const s=ed.selectionStart;ed.setRangeText('    ',s,ed.selectionEnd,'end')}};
  $('#bk').onclick=home;
  $('#hb').onclick=()=>{if(hi<q.hints.length){$('#hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>Hint ${hi+1}:</b> ${esc(q.hints[hi++])}</div>`)}else $('#hints').insertAdjacentHTML('beforeend','<div class="hint">No more hints. Re-read the question and trace your code with the failing test by hand.</div>')};
- $('#run').onclick=async()=>{const b=$('#run'),R=$('#res'),code=ed.value,lang=lg.value;b.disabled=true;{const e=SS.getItem('sess'),s=stats(e);s.att[q.id]=(s.att[q.id]||0)+1;s.last=Date.now();saveStats(e,s)}
+ $('#run').onclick=async()=>{const b=$('#run'),R=$('#res'),code=ed.value,lang=lg.value;b.disabled=true;if(!isAdmin()){const e=SS.getItem('sess'),s=stats(e);s.att[q.id]=(s.att[q.id]||0)+1;s.last=Date.now();saveStats(e,s)}
   R.innerHTML=`<div class="res">${lang==='py'&&!py?'⏳ Loading Python (first run only)…':'⏳ Running…'}</div>`;
   try{for(let k=0;k<q.tests.length;k++){const[inp,exp]=q.tests[k],r=await(lang==='py'?pyRun:jsRun)(code,inp);
     if(r.err){const L=code.split('\n');R.innerHTML=`<div class="res bad"><h3>⚠️ Error while running test ${k+1}</h3><pre>${esc(r.err)}</pre><p>${esc(explain(r.err))}</p>${r.line?`<p><b>Line ${r.line}</b> is highlighted:</p>`:''}<div class="code">${L.map((s,n)=>`<div class="${n+1===r.line?'bad':''}">${String(n+1).padStart(2)}  ${esc(s)}</div>`).join('')}</div></div>`;return}
     const norm=s=>s.split('\n').map(x=>x.trimEnd()).join('\n').trim();
     if(norm(r.out)!==norm(exp)){const d=diagnose(code,lang,exp,r.out);
      R.innerHTML=`<div class="res bad"><h3>Not quite yet – test ${k+1} of ${q.tests.length} failed</h3><b>Input</b><pre>${esc(inp)}</pre><b>Expected output</b><pre>${esc(exp)}</pre><b>Your output</b><pre>${esc(r.out)||'(nothing printed)'}</pre>${d.length?'<b>Where to look:</b><ul>'+d.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}<p>Tip: press <b>Show next hint</b> for a nudge, then edit and run again. You can do it! 💪</p></div>`;return}}
-   const p=prog();p[q.id]=true;{const e=SS.getItem('sess'),s=stats(e);s.solved[q.id]=Date.now();saveStats(e,s)}LS.setItem(pkey(),JSON.stringify(p));
-   R.innerHTML=`<div class="res good"><h3>🎉 Excellent, ${esc(user().name.split(' ')[0])}!</h3>All ${q.tests.length} tests passed for “${esc(q.title)}”. ${esc(q.praise)} Question marked complete.${i<QUESTIONS.length-1?'<p><button class="btn y" id="nx">Next question →</button></p>':'<p>You finished every question – amazing work!</p>'}</div>`;
+   const p=prog();p[q.id]=true;if(!isAdmin()){const e=SS.getItem('sess'),s=stats(e);s.solved[q.id]=Date.now();saveStats(e,s)}LS.setItem(pkey(),JSON.stringify(p));
+   R.innerHTML=`<div class="res good"><h3>🎉 Excellent, ${esc((user()?user().name:'Admin').split(' ')[0])}!</h3>All ${q.tests.length} tests passed for “${esc(q.title)}”. ${esc(q.praise)} Question marked complete.${i<QUESTIONS.length-1?'<p><button class="btn y" id="nx">Next question →</button></p>':'<p>You finished every question – amazing work!</p>'}</div>`;
    const nx=$('#nx');if(nx)nx.onclick=()=>openQ(i+1)}
   catch(e){R.innerHTML=`<div class="res bad"><h3>Could not run</h3>${esc(e.message)}</div>`}finally{b.disabled=false}}}
 
