@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12th Standard – Computer Science & Computer Applications | Interactive Practice</title>
+<meta name="theme-color" content="#1e1b4b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1c1917;background:#fff8ef;background-image:radial-gradient(#fde68a66 1.5px,transparent 1.5px);background-size:26px 26px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes fl{50%{transform:translateY(-12px) rotate(6deg)}}
+.nav{position:sticky;top:0;z-index:50;background:#1e1b4b;box-shadow:0 4px 14px #0003}
+.nav .in{max-width:1100px;margin:0 auto;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;color:#e0e7ff;font-weight:700}
+.nav b{color:#fde047;font-family:'Baloo 2';font-size:18px}
+.btn{border:0;cursor:pointer;font:800 15px 'Baloo 2',sans-serif;border-radius:12px;padding:8px 18px;background:#4338ca;color:#fff;box-shadow:0 3px 0 #0003}
+.btn:active{transform:translateY(2px);box-shadow:none}.btn.y{background:#fde047;color:#1e1b4b}.btn.w{background:#fff;color:#4338ca;border:2px solid #c7d2fe}.btn:disabled{opacity:.6}
+.hcard{position:relative;overflow:hidden;border-radius:28px;padding:28px 22px;margin-top:18px;color:#fff;text-align:center;background:linear-gradient(135deg,#1e1b4b,#4338ca 55%,#7c3aed);box-shadow:0 14px 34px #1e1b4b55;animation:rise .5s ease both}
+.hcard .fl{position:absolute;font:700 30px 'JetBrains Mono',monospace;opacity:.16;animation:fl 6s ease-in-out infinite}
+.tbox{position:relative;display:block;max-width:680px;margin:0 auto 12px;border:3px solid #fde047;border-radius:20px;padding:10px 14px;background:#ffffff12}
+.tbox h1{margin:0;font-size:clamp(18px,3vw,28px);color:#fde047}.tbox h2{margin:0;font-size:clamp(14px,2vw,18px);color:#fde047}
+.tag{position:relative;color:#c7d2fe;font-weight:700;text-decoration:underline #fde047 2px;text-underline-offset:5px;margin-bottom:10px}
+.hcard p{position:relative;margin:0 auto;max-width:680px;color:#e0e7ff;line-height:1.7}.hcard p b{color:#fde047}
+.stat{position:relative;display:inline-block;margin:12px 4px 0;background:#ffffff1f;border:1px solid #ffffff33;border-radius:14px;padding:5px 14px}.stat b{font-size:20px;color:#fde047;margin-right:4px}
+.sec{margin:26px 0 8px;font-size:24px;color:#4338ca}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;border:3px solid var(--c,#4f46e5);box-shadow:0 7px 0 var(--c,#4f46e5);padding:16px;display:flex;flex-direction:column;gap:8px;animation:rise .5s ease both}
+.card h3{margin:0;font-size:21px;color:var(--c,#4f46e5)}.card p{margin:0;line-height:1.6;font-size:14.5px}
+.k{align-self:flex-start;font-size:12.5px;font-weight:800;color:#fff;background:var(--c,#4f46e5);border-radius:999px;padding:1px 10px}
+.done{background:#16a34a}
+.box{background:#fff;border:3px solid #4338ca;border-radius:22px;box-shadow:0 7px 0 #4338ca;padding:20px;max-width:460px;margin:30px auto;animation:rise .5s ease both}
+.box h2{margin:0 0 4px;color:#4338ca}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs .btn{flex:1;background:#fff;color:#4338ca;border:2px solid #c7d2fe}.tabs .btn.on{background:#4338ca;color:#fff}
+label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 3px}
+input[type=text],input[type=email]{width:100%;padding:10px 12px;border:2px solid #c7d2fe;border-radius:12px;font:inherit}
+input:focus,textarea:focus{outline:3px solid #fde04788;border-color:#4338ca}
+.msg{margin-top:10px;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.5;display:none}
+.msg.err{display:block;background:#fee2e2;color:#991b1b}.msg.ok{display:block;background:#dcfce7;color:#166534}
+.small{font-size:12.5px;color:#57534e;line-height:1.5}
+.panel{background:#fff;border-radius:22px;border:3px solid #4338ca;box-shadow:0 7px 0 #4338ca;padding:18px;margin-top:18px}
+.panel h2{margin:4px 0;color:#4338ca}
+pre{margin:6px 0;background:#1e1b4b;color:#e0e7ff;border-radius:12px;padding:10px 12px;font:500 13.5px 'JetBrains Mono',monospace;overflow:auto;white-space:pre-wrap}
+textarea{width:100%;min-height:200px;background:#0f172a;color:#e2e8f0;border:2px solid #4338ca;border-radius:12px;padding:12px;font:500 14px/1.6 'JetBrains Mono',monospace;resize:vertical;tab-size:4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+select{padding:8px;border-radius:10px;border:2px solid #c7d2fe;font:inherit;font-weight:700}
+.code{background:#0f172a;border-radius:12px;padding:8px 0;font:500 13px/1.6 'JetBrains Mono',monospace;color:#cbd5e1;overflow:auto}
+.code div{padding:0 12px;white-space:pre}.code .bad{background:#7f1d1d;color:#fff;border-left:4px solid #f87171}
+.res{margin-top:12px;border-radius:16px;padding:14px;line-height:1.6}.res.good{background:#dcfce7;border:2px solid #16a34a}.res.bad{background:#fff1f2;border:2px solid #e11d48}
+.res h3{margin:0 0 6px}.hint{background:#fef9c3;border-left:4px solid #eab308;border-radius:8px;padding:6px 10px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #e0e7ff;text-align:left}th{background:#4338ca;color:#fff;font-family:'Baloo 2'}.tw{overflow:auto;border-radius:14px;border:2px solid #c7d2fe}
+footer{text-align:center;padding:26px 10px 30px;color:#15803d;font-weight:700}footer b{font:800 19px 'Baloo 2';letter-spacing:.5px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<!--
+SECURITY DESIGN (read me):
+ - Accounts live in localStorage ("accts"). The admission number is NEVER stored in plain text: only a salted SHA-256 hash (Web Crypto API).
+ - Gmail is normalised before every uniqueness check: trimmed, lower-cased, dots in the name part ignored and "+tag" removed, so
+   "A.B+x@gmail.com" and "ab@gmail.com" count as the same account. The admission number is digits-only, exactly 4, compared by hash.
+ - Active session is kept in sessionStorage ("sess"); study content stays hidden until a session exists.
+ - IMPORTANT: this is a DEMONSTRATION-LEVEL control. Anything in the browser can be read or edited by the user, a 4-digit number can be
+   brute-forced, and accounts are per-device. Real production security needs a backend with server-side verification,
+   email ownership checks and rate limiting.
+ - ADMIN: the admin password is checked against a salted SHA-256 hash (ADMIN_HASH). Anyone can read that hash in the page source or
+   bypass the check in dev tools, so treat admin as convenience only. Admin sees only data stored in THIS browser (see note in dashboard).
+ - Student code runs in a Web Worker (JavaScript, 3 s timeout) or in Pyodide (Python, WebAssembly) - never via eval on the page.
+TO ADD QUESTIONS: append an object to the QUESTIONS array below: {id, title, color, text, sample:[in,out], tests:[[stdin,expected],...], hints:[...], praise}.
+-->
+
+<!-- ============ AUTH ============ -->
+<div id="auth" class="wrap">
+ <div class="hcard">
+  <span class="fl" style="left:5%;top:14px">def</span><span class="fl" style="left:80%;top:18px;animation-delay:1s">{ }</span><span class="fl" style="left:60%;bottom:12px;animation-delay:2s">SQL</span>
+  <div class="tbox"><h1>Tamil Nadu State Board</h1><h2>Computer Science • Computer Applications</h2></div>
+  <div class="tag">Higher Secondary – Second Year</div>
+  <p>Sign up or log in to start <b>interactive coding practice</b>.</p>
+ </div>
+ <div class="box">
+  <h2 id="at">Welcome, student!</h2>
+  <div class="tabs"><button class="btn on" id="tSign" type="button">Sign Up</button><button class="btn" id="tLog" type="button">Log In</button><button class="btn" id="tAdm" type="button">Admin</button></div>
+  <form id="af" novalidate>
+   <div id="stuRow"><label for="em">Gmail address</label><input id="em" type="email" placeholder="yourname@gmail.com" autocomplete="email">
+   <label for="ad">Admission number (4 digits)</label><input id="ad" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 1234" autocomplete="off"></div>
+   <div id="admRow" class="hide"><label for="ap">Admin password</label><input id="ap" type="password" autocomplete="off" style="width:100%;padding:10px 12px;border:2px solid #c7d2fe;border-radius:12px;font:inherit"></div>
+   <div id="nameRow"><label for="nm">Full name</label><input id="nm" type="text" placeholder="e.g. Priya Raman" autocomplete="name">
+   <p class="small">Use your real name: at least two letters, no numbers, no repeated characters or filler such as "test" or "asdf".</p></div>
+   <div id="am" class="msg"></div>
+   <p style="margin:14px 0 0"><button class="btn y" id="asub" type="submit" style="width:100%">Create account</button></p>
+  </form>
+ </div>
+</div>
+
+<!-- ============ APP (gated) ============ -->
+<div id="app" class="hide">
+ <div class="nav"><div class="in"><b>💻 12th Computer Science</b><span id="who"></span><button class="btn y" id="out" type="button">Log Out</button></div></div>
+ <div class="wrap">
+  <div id="list">
+   <div class="hcard">
+    <span class="fl" style="left:5%;top:14px">def</span><span class="fl" style="left:80%;top:18px;animation-delay:1s">{ }</span><span class="fl" style="left:60%;bottom:12px;animation-delay:2s">SQL</span>
+    <div class="tbox"><h1>Tamil Nadu State Board</h1><h2>Computer Science • Computer Applications</h2></div>
+    <div class="tag">Higher Secondary – Second Year</div>
+    <p>Write real code, run it in your browser and get instant feedback. Wrong answer? You get <b>hints</b>, not the solution – fix it yourself!</p>
+    <span class="stat"><b id="pd">0</b>of <span id="pt"></span> solved</span><span class="stat"><b>🐍</b>Python &amp; JavaScript</span>
+   </div>
+   <h2 class="sec">Coding Practice</h2>
+   <div class="grid" id="grid"></div>
+  </div>
+  <div id="pq" class="hide"></div>
+  <div id="adm" class="hide"></div>
+  <footer>Prepared by<br><b>VIDHYA V</b> <span>PG.ASST. COMPUTER SCIENCE.</span><br><span>GHSS NIMMIYAMPATTU, TIRUPATHUR DISTRICT.</span></footer>
+ </div>
+</div>
+
+<script>
+'use strict';
+/* ---------- QUESTION BANK (extend here) ---------- */
+const QUESTIONS=[
+{id:'q1',title:'Sum of First N Numbers',color:'#4f46e5',text:'Read an integer N and print the sum of 1 + 2 + ... + N.',sample:['5','15'],tests:[['5','15'],['1','1'],['10','55'],['100','5050']],
+ hints:['Start a running total at 0 before the loop.','Loop over every number from 1 up to and including N.','In Python range(1, n) stops BEFORE n. Use range(1, n + 1).'],praise:'You used a loop with an accumulator correctly.'},
+{id:'q2',title:'Factorial',color:'#db2777',text:'Read an integer N (0 or more) and print N! (the product 1 × 2 × ... × N). Note 0! = 1.',sample:['5','120'],tests:[['5','120'],['0','1'],['1','1'],['7','5040']],
+ hints:['The running product must start at 1, not 0.','Multiply the product by each number from 2 up to N.','For N = 0 the loop never runs, so the starting value of 1 is the answer.'],praise:'Starting the product at 1 shows solid understanding.'},
+{id:'q3',title:'Palindrome Check',color:'#0891b2',text:'Read a word and print Yes if it reads the same forwards and backwards, otherwise print No (case-insensitive).',sample:['Madam','Yes'],tests:[['madam','Yes'],['Level','Yes'],['python','No'],['a','Yes']],
+ hints:['Convert to lower case first so "Madam" works.','Compare the word with its reverse. Python: word[::-1]. JavaScript: split("").reverse().join("").','Print exactly Yes or No (capital first letter).'],praise:'Comparing a string with its reverse is the classic approach.'},
+{id:'q4',title:'Count the Vowels',color:'#ea580c',text:'Read a sentence and print how many vowels (a, e, i, o, u – any case) it contains.',sample:['Hello World','3'],tests:[['Hello World','3'],['sky','0'],['AEIOU','5'],['Computer Science','6']],
+ hints:['Go through the text one character at a time.','Make each character lower case before checking it.','Add 1 to a counter only when the character is in "aeiou".'],praise:'Great job scanning each character and counting with a condition.'},
+{id:'q5',title:'Fibonacci Series',color:'#16a34a',text:'Read N and print the first N Fibonacci numbers on one line, separated by single spaces (0 1 1 2 3 ...).',sample:['6','0 1 1 2 3 5'],tests:[['6','0 1 1 2 3 5'],['1','0'],['2','0 1'],['10','0 1 1 2 3 5 8 13 21 34']],
+ hints:['Keep two variables a = 0 and b = 1.','Each step: print a, then update both at once (a, b = b, a + b).','Collect the numbers in a list and join them with spaces so you print only one line.'],praise:'Updating two variables together is exactly how Fibonacci is done.'},
+{id:'q6',title:'Largest Number',color:'#7c3aed',text:'Read one line of space-separated integers and print the largest one (without using a built-in max for practice).',sample:['3 9 2 7','9'],tests:[['3 9 2 7','9'],['-5 -2 -9','-2'],['4','4'],['10 10 3','10']],
+ hints:['Split the line and convert each piece to a number.','Start with the first number as the "best so far".','Compare every other number and replace best when you find a bigger one (use >, not <).'],praise:'Tracking a best-so-far value is a core algorithm skill.'}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),LS=localStorage,SS=sessionStorage;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jget=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}};
+async function sha(s){if(!(window.crypto&&crypto.subtle))throw Error('Secure hashing is unavailable. Open this page over https (GitHub Pages) or localhost.');
+ return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const hashAdm=a=>sha('12cs-salt-v1:'+a);
+function normEmail(e){e=e.trim().toLowerCase();const p=e.split('@');if(p.length!==2||p[1]!=='gmail.com')return null;
+ const l=p[0].split('+')[0].replace(/\./g,'');return /^[a-z0-9]{3,}$/.test(l)?l+'@gmail.com':null}
+function checkName(n){n=n.trim().replace(/\s+/g,' ');const L=(n.match(/\p{L}/gu)||[]).length;
+ if(!n)return'Please enter your full name.';
+ if(/\d/.test(n)||!/^[\p{L} .'-]+$/u.test(n))return'Your name must contain letters only (no numbers or symbols).';
+ if(L<2)return'Your name needs at least two letters.';
+ const c=n.toLowerCase().replace(/[^\p{L}]/gu,'');
+ if(/^(.)\1+$/u.test(c)||/^(.{1,3})\1+$/u.test(c)&&c.length>=4)return'That looks like repeated characters. Please enter your real name.';
+ if(['test','testing','asdf','asdfgh','qwerty','abc','abcd','name','user','demo','fake','dummy','sample','xyz','student','none','null'].includes(c)||/^(asdf|qwer|zxcv|abcd|xyz)/.test(c)&&c.length<8)return'That looks like placeholder text. Please enter your real name.';
+ return''}
+
+/* ---------- auth ---------- */
+const ADMIN_HASH='ca4d0b7dfa4ca1f7645859b8336a797b33580064ae84b326d7130cba5b3aef10';
+let mode='sign';
+function setMode(m){mode=m;$('#tSign').classList.toggle('on',m==='sign');$('#tLog').classList.toggle('on',m==='log');$('#tAdm').classList.toggle('on',m==='adm');
+ $('#nameRow').classList.toggle('hide',m!=='sign');$('#stuRow').classList.toggle('hide',m==='adm');$('#admRow').classList.toggle('hide',m!=='adm');$('#asub').textContent=m==='sign'?'Create account':m==='log'?'Log In':'Open Admin Panel';$('#am').className='msg'}
+$('#tSign').onclick=()=>setMode('sign');$('#tLog').onclick=()=>setMode('log');$('#tAdm').onclick=()=>setMode('adm');
+$('#ad').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+function say(t,ok){const m=$('#am');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
+$('#af').addEventListener('submit',async ev=>{ev.preventDefault();
+ if(mode==='adm'){try{if(await sha('12cs-admin-v1:'+$('#ap').value)!==ADMIN_HASH)return say('Incorrect admin password.');SS.setItem('sess','__admin__');enter()}catch(e){say(e.message)}return}
+ const email=normEmail($('#em').value),adm=$('#ad').value.trim();
+ if(!email)return say('Enter a valid Gmail address ending in @gmail.com (other email providers are not accepted).');
+ if(!/^\d{4}$/.test(adm))return say('The admission number must be exactly 4 digits (numbers only).');
+ try{const h=await hashAdm(adm),accts=jget('accts',[]);
+  if(mode==='sign'){const nerr=checkName($('#nm').value);if(nerr)return say(nerr);
+   if(accts.some(a=>a.email===email))return say('An account with this Gmail address already exists. Please log in instead.');
+   if(accts.some(a=>a.adm===h))return say('This admission number is already registered to another account.');
+   accts.push({email,adm:h,name:$('#nm').value.trim().replace(/\s+/g,' ')});LS.setItem('accts',JSON.stringify(accts))}
+  const u=accts.find(a=>a.email===email&&a.adm===h);
+  if(!u)return say('Gmail address and admission number do not match any account. Check them or sign up first.');
+  const st=stats(email);st.logins=(st.logins||0)+1;st.last=Date.now();st.first=st.first||Date.now();st.log=[...(st.log||[]),Date.now()].slice(-20);saveStats(email,st);
+  SS.setItem('sess',email);enter()}catch(e){say(e.message)}});
+
+const isAdmin=()=>SS.getItem('sess')==='__admin__';
+function user(){const e=SS.getItem('sess');return e&&jget('accts',[]).find(a=>a.email===e)}
+function enter(){const u=user(),ad=isAdmin();$('#auth').classList.toggle('hide',!!(u||ad));$('#app').classList.toggle('hide',!(u||ad));
+ if(ad){$('#who').textContent='🛡️ Admin';$('#list').classList.add('hide');$('#pq').classList.add('hide');adminView()}
+ else{$('#adm').classList.add('hide');if(u){$('#who').textContent='👋 '+u.name;home()}}}
+$('#out').onclick=()=>{SS.removeItem('sess');$('#af').reset();say('',1);$('#am').className='msg';location.hash='';enter()};
+
+/* ---------- activity tracking (time on page, attempts) ---------- */
+const stats=e=>jget('stats:'+e,{time:0,att:{},solved:{}}),saveStats=(e,s)=>LS.setItem('stats:'+e,JSON.stringify(s));
+setInterval(()=>{const e=SS.getItem('sess');if(!e||e==='__admin__'||document.hidden)return;const s=stats(e);s.time=(s.time||0)+15;s.last=Date.now();saveStats(e,s)},15000);
+const fmtT=s=>s>=3600?Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m':Math.floor(s/60)+'m '+s%60+'s',fmtD=t=>t?new Date(t).toLocaleString():'-';
+/* ---------- admin dashboard ---------- */
+function adminView(){const A=$('#adm'),accts=jget('accts',[]);A.classList.remove('hide');
+ const rows=accts.map(a=>{const s=stats(a.email),p=jget('prog:'+a.email,{}),n=QUESTIONS.filter(q=>p[q.id]).length,att=Object.values(s.att||{}).reduce((x,y)=>x+y,0);
+  return{name:a.name,email:a.email,adm:a.adm.slice(0,8)+'…',logins:s.logins||0,first:s.first,last:s.last,time:s.time||0,n,att,det:QUESTIONS.map(q=>(p[q.id]?'✔':'✘')+' '+q.title+(s.att&&s.att[q.id]?' ('+s.att[q.id]+' runs)':'')).join('\n')}});
+ const tot=rows.reduce((x,r)=>x+r.time,0);
+ A.innerHTML=`<div class="hcard"><div class="tbox"><h1>Admin Dashboard</h1><h2>All students on this device</h2></div><span class="stat"><b>${rows.length}</b>students</span><span class="stat"><b>${fmtT(tot)}</b>total time</span><span class="stat"><b>${rows.reduce((x,r)=>x+r.n,0)}</b>questions solved</span></div>
+ <div class="row"><button class="btn" id="csv">⬇ Export CSV</button><button class="btn w" id="rf">↻ Refresh</button></div>
+ <p class="small">Only accounts created in <b>this browser</b> appear here (browser storage is per device). Admission numbers are stored hashed, so only a short hash fingerprint is shown. Time counts only while the student's tab is visible.</p>
+ <div class="tw"><table><tr><th>Name</th><th>Gmail</th><th>Adm. hash</th><th>Logins</th><th>First login</th><th>Last active</th><th>Time on site</th><th>Solved</th><th>Runs</th><th>Per question</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td><code>${esc(r.adm)}</code></td><td>${r.logins}</td><td>${fmtD(r.first)}</td><td>${fmtD(r.last)}</td><td>${fmtT(r.time)}</td><td><b>${r.n}/${QUESTIONS.length}</b></td><td>${r.att}</td><td><pre style="margin:0;padding:6px;font-size:11.5px">${esc(r.det)}</pre></td></tr>`).join('')||'<tr><td colspan="10">No students registered yet.</td></tr>'}</table></div>`;
+ $('#rf').onclick=adminView;
+ $('#csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',c=['Name,Gmail,AdmissionHash,Logins,FirstLogin,LastActive,TimeSeconds,Solved,Runs',...rows.map(r=>[r.name,r.email,r.adm,r.logins,fmtD(r.first),fmtD(r.last),r.time,r.n,r.att].map(q).join(','))].join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='students.csv';a.click()}}
+/* ---------- progress ---------- */
+const pkey=()=>'prog:'+SS.getItem('sess'),prog=()=>jget(pkey(),{});
+function home(){$('#list').classList.remove('hide');$('#pq').classList.add('hide');const p=prog();
+ $('#pt').textContent=QUESTIONS.length;$('#pd').textContent=QUESTIONS.filter(q=>p[q.id]).length;
+ $('#grid').innerHTML=QUESTIONS.map((q,i)=>`<div class="card" style="--c:${q.color}"><span class="k ${p[q.id]?'done':''}">${p[q.id]?'✔ Completed':'Question '+(i+1)}</span><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p><button class="btn" data-q="${i}" style="background:${q.color}">${p[q.id]?'Practice again':'👉 Start'}</button></div>`).join('');
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>openQ(+b.dataset.q))}
+
+/* ---------- runners ---------- */
+const jsRun=(code,inp)=>new Promise(res=>{
+ const src='const L='+JSON.stringify(inp)+'.split("\\n"),o=[];const input=()=>L.length?L.shift():"";const console={log:(...a)=>o.push(a.join(" "))};try{new Function("input","console",'+JSON.stringify(code)+')(input,console);postMessage({out:o.join("\\n")})}catch(e){const m=/<anonymous>:(\\d+):/.exec(e.stack||"");postMessage({err:e.name+": "+e.message,line:m?m[1]-2:0})}';
+ const url=URL.createObjectURL(new Blob([src])),w=new Worker(url);
+ const done=r=>{clearTimeout(t);w.terminate();URL.revokeObjectURL(url);res(r)};
+ const t=setTimeout(()=>done({err:'Timeout: your code ran for more than 3 seconds (infinite loop?)',line:0}),3000);
+ w.onmessage=e=>done(e.data);w.onerror=e=>done({err:'SyntaxError: '+e.message,line:0})});
+let py;
+async function loadPy(){if(py)return py;
+ if(!window.loadPyodide)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=ok;s.onerror=()=>no(Error('Could not load the Python engine. Check your internet connection and try again.'));document.head.append(s)});
+ return py=await loadPyodide()}
+async function pyRun(code,inp){const p=await loadPy(),L=inp.split('\n'),o=[];
+ p.setStdin({stdin:()=>L.length?L.shift():undefined});p.setStdout({batched:s=>o.push(s)});p.setStderr({batched:()=>{}});
+ try{await p.runPythonAsync(code,{globals:p.toPy({})});return{out:o.join('\n')}}
+ catch(e){const m=String(e.message),mm=[...m.matchAll(/File "<exec>", line (\d+)/g)].pop();return{err:m.trim().split('\n').pop(),line:mm?+mm[1]:0}}}
+
+/* ---------- feedback helpers ---------- */
+function explain(err){const E=[[/SyntaxError|IndentationError|TabError|Unexpected|Invalid or unexpected/,'The code is not written in a form the language understands. Check colons, brackets, quotes and indentation near the highlighted line.'],
+ [/NameError|ReferenceError/,'You used a name that has not been created yet, or it is misspelled. Check variable spelling and capital letters.'],
+ [/TypeError/,'You mixed data types, e.g. adding text to a number. Convert with int() / Number() or str() / String().'],
+ [/ValueError/,'A value could not be converted, e.g. int() on something that is not a whole number. Check what the input line contains.'],
+ [/IndexError|RangeError/,'You asked for a position or size that does not exist. Check list indexes and loop limits.'],
+ [/ZeroDivision/,'You divided by zero. Check the divisor.'],[/Timeout/,'Your program did not finish. Check that loop conditions eventually become false.']];
+ return(E.find(e=>e[0].test(err))||[0,'Read the message above carefully; it names the problem.'])[1]}
+function diagnose(code,lang,exp,act){const t=[],a=act.trim(),e=exp.trim();
+ if(!a)t.push('Your program printed nothing. Use '+(lang==='py'?'print(...)':'console.log(...)')+' to show the result.');
+ else if(a.toLowerCase()===e.toLowerCase())t.push('The letters are right but the capital/small letters differ. Check the exact wording expected.');
+ else if(a.replace(/\s+/g,'')===e.replace(/\s+/g,''))t.push('The values are right but the spacing or line breaks differ. Check what you print between items.');
+ else if(a.split('\n').length!==e.split('\n').length)t.push(`Expected ${e.split('\n').length} line(s) of output but got ${a.split('\n').length}. Is a print inside a loop that should be outside (or the reverse)?`);
+ else if(!isNaN(+a)&&!isNaN(+e)&&Math.abs(+a-+e)<=Math.max(2,Math.abs(+e)*.2))t.push(`Your answer is off by ${+a-+e}. That often means an off-by-one loop bound or a wrong starting value.`);
+ if(lang==='py'&&/\b(if|while|elif)\b[^\n=!<>]*[^=!<>\n]=[^=\n][^\n]*:/.test(code))t.push('Inside an if/while condition, comparison needs == (a single = assigns).');
+ if(!/\b(print|console\.log)\b/.test(code))t.push('No print/console.log found in your code.');
+ return t}
+
+/* ---------- question page ---------- */
+function openQ(i){const q=QUESTIONS[i];let hi=0;
+ $('#list').classList.add('hide');const pq=$('#pq');pq.classList.remove('hide');scrollTo(0,0);
+ const draft=jget('draft:'+SS.getItem('sess'),{});
+ const starter={py:'n = input()   # reads one line of input\n# write your solution below\n',js:'const n = input();   // reads one line of input\n// write your solution below\n'};
+ pq.innerHTML=`<button class="btn w" id="bk" style="margin-top:14px">← Back to questions</button>
+ <div class="panel" style="border-color:${q.color};box-shadow:0 7px 0 ${q.color}"><span class="k" style="background:${q.color}">Question ${i+1}</span><h2 style="color:${q.color}">${esc(q.title)}</h2><p>${esc(q.text)}</p>
+ <b>Sample input</b><pre>${esc(q.sample[0])}</pre><b>Sample output</b><pre>${esc(q.sample[1])}</pre>
+ <div class="row"><label style="margin:0">Language</label><select id="lg"><option value="py">Python</option><option value="js">JavaScript</option></select><small class="small">Read input with <code>input()</code>; print the answer.</small></div>
+ <textarea id="ed" spellcheck="false" aria-label="Code editor"></textarea>
+ <div class="row"><button class="btn" id="run" style="background:${q.color}">▶ Run &amp; Check</button><button class="btn w" id="hb">💡 Show next hint</button></div>
+ <div id="hints"></div><div id="res" aria-live="polite"></div></div>`;
+ const ed=$('#ed'),lg=$('#lg'),ld=()=>ed.value=draft[q.id+lg.value]||starter[lg.value];ld();
+ lg.onchange=ld;ed.oninput=()=>{draft[q.id+lg.value]=ed.value;LS.setItem('draft:'+SS.getItem('sess'),JSON.stringify(draft))};
+ ed.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const s=ed.selectionStart;ed.setRangeText('    ',s,ed.selectionEnd,'end')}};
+ $('#bk').onclick=home;
+ $('#hb').onclick=()=>{if(hi<q.hints.length){$('#hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>Hint ${hi+1}:</b> ${esc(q.hints[hi++])}</div>`)}else $('#hints').insertAdjacentHTML('beforeend','<div class="hint">No more hints. Re-read the question and trace your code with the failing test by hand.</div>')};
+ $('#run').onclick=async()=>{const b=$('#run'),R=$('#res'),code=ed.value,lang=lg.value;b.disabled=true;{const e=SS.getItem('sess'),s=stats(e);s.att[q.id]=(s.att[q.id]||0)+1;s.last=Date.now();saveStats(e,s)}
+  R.innerHTML=`<div class="res">${lang==='py'&&!py?'⏳ Loading Python (first run only)…':'⏳ Running…'}</div>`;
+  try{for(let k=0;k<q.tests.length;k++){const[inp,exp]=q.tests[k],r=await(lang==='py'?pyRun:jsRun)(code,inp);
+    if(r.err){const L=code.split('\n');R.innerHTML=`<div class="res bad"><h3>⚠️ Error while running test ${k+1}</h3><pre>${esc(r.err)}</pre><p>${esc(explain(r.err))}</p>${r.line?`<p><b>Line ${r.line}</b> is highlighted:</p>`:''}<div class="code">${L.map((s,n)=>`<div class="${n+1===r.line?'bad':''}">${String(n+1).padStart(2)}  ${esc(s)}</div>`).join('')}</div></div>`;return}
+    const norm=s=>s.split('\n').map(x=>x.trimEnd()).join('\n').trim();
+    if(norm(r.out)!==norm(exp)){const d=diagnose(code,lang,exp,r.out);
+     R.innerHTML=`<div class="res bad"><h3>Not quite yet – test ${k+1} of ${q.tests.length} failed</h3><b>Input</b><pre>${esc(inp)}</pre><b>Expected output</b><pre>${esc(exp)}</pre><b>Your output</b><pre>${esc(r.out)||'(nothing printed)'}</pre>${d.length?'<b>Where to look:</b><ul>'+d.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}<p>Tip: press <b>Show next hint</b> for a nudge, then edit and run again. You can do it! 💪</p></div>`;return}}
+   const p=prog();p[q.id]=true;{const e=SS.getItem('sess'),s=stats(e);s.solved[q.id]=Date.now();saveStats(e,s)}LS.setItem(pkey(),JSON.stringify(p));
+   R.innerHTML=`<div class="res good"><h3>🎉 Excellent, ${esc(user().name.split(' ')[0])}!</h3>All ${q.tests.length} tests passed for “${esc(q.title)}”. ${esc(q.praise)} Question marked complete.${i<QUESTIONS.length-1?'<p><button class="btn y" id="nx">Next question →</button></p>':'<p>You finished every question – amazing work!</p>'}</div>`;
+   const nx=$('#nx');if(nx)nx.onclick=()=>openQ(i+1)}
+  catch(e){R.innerHTML=`<div class="res bad"><h3>Could not run</h3>${esc(e.message)}</div>`}finally{b.disabled=false}}}
+
+enter();
+</script>
+</body>
+</html>
